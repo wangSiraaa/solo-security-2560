@@ -11,6 +11,7 @@ dependencies = []
 
 [project.scripts]
 anon-station = "anon_station.cli:main"
+image-desk = "image_desk.cli:main"
 
 [tool.setuptools]
-packages = ["anon_station"]
+packages = ["anon_station", "image_desk"]

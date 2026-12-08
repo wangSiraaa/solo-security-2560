@@ -7,6 +7,24 @@
 
 仅使用 Python 3 标准库。
 
+## 验图台（image_desk）：只公开获准的一角
+
+在上传柜之上新增的“验图台”情景子系统：合成小画稿经匿名柜真实分段交付，
+用 Git 对照树确认换版接续是同一件完整图，评选侧独立核验审批批次/载体/展墙
+色彩尺寸并输出可打开的发布图与收件回单，再用“替换未公开像素”的对照证明
+公开字节不泄露其余像素；最后一小时的内展新尺寸、断网外展机旧许可与不可
+取消的原公示均有可运行的处置演练。
+
+```bash
+python3 desk_demo.py                      # 端到端情景（58 项断言），产物在 desk-run/
+python3 -m unittest tests.test_image_desk -v
+python3 baseline_checks/desk_git_compare.py
+python3 baseline_checks/desk_confidentiality_control.py
+python3 -m image_desk verify-bundle --bundle desk-run/carriers/external-machine --offline
+```
+
+完整设计、要求对照、凭据决策与产物地图见 **[DESK.md](DESK.md)**。
+
 ## 一句话回答：席位在谁手里？
 
 在默认的 **有期限预约模式（`reservation`）** 下，首问成功后席位属于上传柜中的那一单，由终端**私下保存的领位条（ticket）**代表；它不属于无线线路、通道回报或出口名称。
